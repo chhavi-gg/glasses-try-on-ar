@@ -16,7 +16,7 @@ Face tracking runs in your browser. Your camera picture and photos stay on your 
 
 ## How it works
 
-![Camera, find, steady, hide](docs/flow.svg)
+![Camera, find the head, steady it, draw the glasses, repeat](docs/how.jpg)
 
 1. **Find the head.** [MediaPipe Face Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker) finds the face and returns the head's position and rotation in centimetres. See [`tracker.js`](src/tracker.js).
 2. **Match the camera.** MediaPipe assumes a 63° view, so the 3D camera uses exactly the same. With any other number the glasses slide off as you move.
