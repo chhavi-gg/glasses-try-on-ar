@@ -1,0 +1,73 @@
+# Glasses Try-On AR
+
+Try on glasses with your camera, a photo, or the display head. Five shapes, five frame colours and four lenses, and the arms disappear behind your ears as they should.
+
+**[Open the live demo](https://chhavi-gg.github.io/glasses-try-on-ar/)**
+
+![Round tortoiseshell glasses on a display head, next to the controls](docs/round.jpg)
+
+| Aviator, gold and brown | Cat eye, red | Square, black and grey |
+|---|---|---|
+| ![Gold aviators](docs/aviator.jpg) | ![Red cat eye frames](docs/cateye.jpg) | ![Black square sunglasses from the side](docs/square.jpg) |
+
+## Privacy
+
+Face tracking runs in your browser. Your camera picture and photos stay on your device and are never uploaded. The page downloads the tracking model, but sends nothing back.
+
+## How it works
+
+![Camera, find, steady, hide](docs/flow.svg)
+
+1. **Find the head.** [MediaPipe Face Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker) finds the face and returns the head's position and rotation in centimetres. See [`tracker.js`](src/tracker.js).
+2. **Match the camera.** MediaPipe assumes a 63° view, so the 3D camera uses exactly the same. With any other number the glasses slide off as you move.
+3. **Steady the result.** Tracking always shakes a little. When you are still it is smoothed heavily, and when you turn it follows almost at once. See [`smooth.js`](src/smooth.js).
+4. **Hide what should be hidden.** An invisible head is drawn first. It has no colour, but it blocks whatever is behind it, so the far arm vanishes when you turn. See [`head.js`](src/head.js).
+
+The frames aren't model files. Each is drawn from a few numbers, then bent to follow the curve of a face. See [`glasses.js`](src/glasses.js).
+
+## Run it on your computer
+
+```
+git clone https://github.com/chhavi-gg/glasses-try-on-ar.git
+cd glasses-try-on-ar
+npx serve .
+```
+
+Open the address it prints. There is no build step and nothing to install. The first visit needs the internet, because libraries load from a CDN.
+
+Browsers allow the camera only on `https` or `localhost`.
+
+## Design a new frame
+
+Add a line to `SHAPES` in [`catalogue.js`](src/catalogue.js):
+
+```js
+owl: { name: 'Owl', w: 2.7, h: 2.6, power: 2.4, rim: 0.34, y: 2.3 }
+```
+
+| Number | Meaning |
+|---|---|
+| `w`, `h` | Half the lens width and height, in centimetres |
+| `power` | 2 is an oval. Higher is squarer |
+| `rim` | Thickness of the frame |
+| `y` | Height on the face |
+| `taper` | Narrower at the bottom |
+| `lift` | Raises the outer corner |
+
+Then run `node --test`. It checks that the rim stays outside the glass and that the lenses clear the nose.
+
+## Good to know
+
+- **It shows style, not fit.** It doesn't measure your face, so don't order a size from it.
+- Real glasses that you're already wearing are not removed.
+- Thick hair over the ears won't cover the arms.
+
+**Tested:** the display head, and a portrait photo, in Chrome on a computer. Live camera tracking uses the same code but still needs checking with more faces, phones and lighting.
+
+## Built with
+
+[three.js](https://threejs.org) (MIT) and [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache 2.0). The file `assets/canonical_face_model.obj` comes from MediaPipe and keeps its Apache 2.0 licence. See [NOTICE](NOTICE).
+
+## Licence
+
+MIT, except for the face model above. See [LICENSE](LICENSE).
