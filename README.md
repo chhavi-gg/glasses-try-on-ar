@@ -6,6 +6,14 @@ Try on glasses with your camera, a photo, or the display head. Five shapes, five
 
 ![Round tortoiseshell glasses on a display head, next to the controls](docs/round.jpg)
 
+| Before you start | |
+| --- | --- |
+| **Who it's for** | Anyone curious about try-on filters. Developers can read how it is built |
+| **Know first** | Nothing to try it. JavaScript to change it |
+| **Why it matters** | People want to know "does it suit me?" before they buy |
+| **At the end** | You understand how something stays on a moving face, and hides behind it correctly |
+| **Time and cost** | 2 minutes to try, a weekend to change. Free |
+
 | Aviator, gold and brown | Cat eye, red | Square, black and grey |
 |---|---|---|
 | ![Gold aviators](docs/aviator.jpg) | ![Red cat eye frames](docs/cateye.jpg) | ![Black square sunglasses from the side](docs/square.jpg) |
@@ -13,6 +21,20 @@ Try on glasses with your camera, a photo, or the display head. Five shapes, five
 ## Privacy
 
 Face tracking runs in your browser. Your camera picture and photos stay on your device and are never uploaded. The page downloads the tracking model, but sends nothing back.
+
+## Three ideas to try
+
+- **Easy:** Design a frame in a new colour.
+- **Medium:** Add a hat or earrings using the same face points.
+- **Harder:** Let two people compare the same frame side by side, and ask them what they would change.
+
+## Where this is used at work
+
+Eyewear and make-up brands use try-on tools, and AR creators make face effects for social apps.
+
+## Next step
+
+Track hands instead of faces in [Hand Tracking Playground](https://github.com/chhavi-gg/hand-tracking-playground), or see the whole route in [the AR/VR path](https://github.com/chhavi-gg/xr-developer-roadmap).
 
 ## How it works
 
