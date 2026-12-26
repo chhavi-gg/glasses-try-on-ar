@@ -154,7 +154,7 @@ $('save').onclick = () => {
   const canvas = Object.assign(document.createElement('canvas'), { width, height });
   const g = canvas.getContext('2d');
   if (state.mode === 'camera') { g.translate(width, 0); g.scale(-1, 1); }
-  if (state.mode === 'model') { g.fillStyle = '#dfe7e3'; g.fillRect(0, 0, width, height); }
+  if (state.mode === 'model') { g.fillStyle = '#f5f6f8'; g.fillRect(0, 0, width, height); }
   else g.drawImage(state.mode === 'camera' ? $('video') : $('photo'), 0, 0, width, height);
   g.drawImage(renderer.domElement, 0, 0);
   canvas.toBlob((blob) => {
